@@ -276,12 +276,12 @@ function values(f, r) {
 /* ---------- images ---------- */
 const stemOf = n => n.replace(/^.*[\/\\]/, '').replace(/\.[a-z0-9]{2,5}$/i, '').trim().toLowerCase();
 const numOf = n => { const m = stemOf(n).match(/(\d+)(?!.*\d)/); return m ? String(parseInt(m[1], 10)) : null; };
-function indexImages(fileList) {
+function indexImages(fileList, urlFor = f => URL.createObjectURL(f)) {
   images = { byName: new Map(), byStem: new Map(), byNum: new Map() };
   let n = 0;
   for (const file of fileList) {
     if (!/\.(png|jpe?g|gif|webp|bmp|avif|heic|svg)$/i.test(file.name) && !(file.type || '').startsWith('image/')) continue;
-    const url = URL.createObjectURL(file); n++;
+    const url = urlFor(file); n++;
     images.byName.set(file.name.toLowerCase(), url);
     images.byStem.set(stemOf(file.name), url);
     const num = numOf(file.name);
@@ -523,9 +523,49 @@ $('hierarchy').addEventListener('change', async e => {
   $('ldHier').classList.add('done'); $('ldHier').querySelector('span').textContent = f.name;
   render();
 });
+/* ---------- auto-load when hosted (e.g. GitHub Pages) ---------- */
+const AUTO = { csv: ['data/all_items_labeled.csv', 'all_items_labeled.csv'], hierarchy: ['data/purpose_hierarchy.txt', 'purpose_hierarchy.txt'], images: 'images/' };
+async function firstText(paths) { for (const p of paths) { const t = await getText(p); if (t) return [p, t]; } return [null, null]; }
+async function getText(path) {
+  try { const r = await fetch(path, { cache: 'no-cache' }); return r.ok ? await r.text() : null; } catch { return null; }
+}
+async function listImages() {
+  const manifest = await getText(AUTO.images + 'manifest.json');
+  if (manifest) { try { return JSON.parse(manifest); } catch {} }
+  const host = location.hostname, seg = location.pathname.split('/').filter(Boolean);
+  if (host.endsWith('.github.io')) {
+    const owner = host.split('.')[0];
+    const repo = seg.length && !seg[0].includes('.') ? seg[0] : host;
+    try {
+      const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${AUTO.images.replace(/\/$/, '')}`);
+      if (r.ok) return (await r.json()).filter(x => x.type === 'file').map(x => x.name);
+    } catch {}
+  }
+  return null;
+}
+async function autoLoad() {
+  if (location.protocol === 'file:') return;
+  const [csvPath, csvText] = await firstText(AUTO.csv);
+  if (!csvText) return;
+  loadTable(csvText);
+  $('ldCsv').classList.add('done'); $('ldCsv').querySelector('span').textContent = csvPath.split('/').pop();
+  const [hPath, hText] = await firstText(AUTO.hierarchy);
+  if (hText) {
+    hierarchy = parseHierarchy(hText);
+    $('ldHier').classList.add('done'); $('ldHier').querySelector('span').textContent = hPath.split('/').pop();
+  }
+  const names = await listImages();
+  const enc = n => AUTO.images + n.split('/').map(encodeURIComponent).join('/');
+  const list = names || rows.map(r => r[fileCol]).filter(Boolean);
+  const n = indexImages(list.map(name => ({ name, type: 'image/' })), f => enc(f.name));
+  $('ldImg').classList.add('done'); $('ldImg').querySelector('span').textContent = n + ' images';
+  render();
+}
+
 $('unsureBtn').onclick = () => { state.unsure = !state.unsure; render(); };
 $('clearAll').onclick = () => { state.sel.clear(); state.mode.clear(); state.source = 'all'; state.unsure = false; render(); };
 render();
+autoLoad();
 </script>
 </body>
 </html>
