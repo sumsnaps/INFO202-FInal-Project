@@ -4,19 +4,16 @@ An interactive faceted browser for a collection of **300 decorated journal sprea
 
 Each spread is described by three facets: **Type**, **Purpose**, and **Design style**. 199 spreads were labeled by hand, and the remaining 101 were labeled by an image classifier. The browser lets you filter by any combination of facets, compare human-labeled and model-labeled items, and find the spreads the classifier was unsure about.
 
-## Live demo
-
-**[Open the browser](https://sumsnaps.github.io/INFO202-FInal-Project/)**: the labels, hierarchy, and images load automatically.
-
-## Running it locally
+## Running it
 
 No install or server is needed. It runs entirely in your browser.
 
 1. Download or clone this repository.
-2. Open `index.html` in **Chrome** or **Edge**. Safari's folder picker can be unreliable.
-3. Click **1. Labels** and choose `all_items_labeled.csv`.
-4. Click **2. Images** and choose the `images/` folder.
-5. *(Optional)* Click **3. Hierarchy** and choose `purpose_hierarchy.txt` to group Purpose values into categories.
+2. Download the image folder separately (see **Images** below) and unzip it.
+3. Open `index.html` in **Chrome** or **Edge**. Safari's folder picker can be unreliable.
+4. Click **1. Labels** and choose `all_items_labeled.csv`.
+5. Click **2. Images** and choose the image folder you downloaded.
+6. *(Optional)* Click **3. Hierarchy** and choose `purpose_hierarchy.txt` to group Purpose values into categories.
 
 ## Features
 
@@ -29,8 +26,6 @@ No install or server is needed. It runs entirely in your browser.
 | **Detail view** | Click any spread to see it large with all of its labels, label sources, and review flags. Use the ← → arrow keys to move between spreads. |
 | **Hierarchy (optional)** | Groups flat facet values under parent categories without editing the CSV. |
 
-When hosted (for example on GitHub Pages), the page loads `all_items_labeled.csv`, `purpose_hierarchy.txt`, and every image in `images/` automatically. You can still use the file pickers to load a different CSV or image folder.
-
 Filters combine with **OR within a facet** (in Match any mode) and **AND across facets**.
 
 ## Repository structure
@@ -39,9 +34,15 @@ Filters combine with **OR within a facet** (in Match any mode) and **AND across 
 ├── index.html                    # The faceted browser (single self-contained file)
 ├── README.md
 ├── all_items_labeled.csv         # Labels for all 300 spreads
-├── purpose_hierarchy.txt         # Optional grouping of Purpose values
-└── images/                       # The 300 spread images
+└── purpose_hierarchy.txt         # Optional grouping of Purpose values
 ```
+
+## Images
+
+The 300 spread images are too large to store in this repository.
+**Download them here: [ADD LINK TO IMAGE FOLDER]**
+
+Image file names match the `filename` column in the CSV.
 
 ## Data format
 
