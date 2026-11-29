@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal Spread Browser</title>
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --ink: #2b2433; --muted: #6f6779; --line: #e8e0d6; --paper: #fffdf9; --cream: #fbf6ef;
+    --amber: #e8a33a; --amber-bg: #fdf1dc; --amber-ink: #7a4a07;
+  }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+    background-color: var(--cream);
+    background-image: radial-gradient(#e3d8ca 1px, transparent 1.2px);
+    background-size: 18px 18px;
+  }
+  header { padding: 22px 28px 14px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.01em; }
+  h1 .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-left:3px; }
+  .status { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .loaders { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .loader { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1.5px dashed #d6cabb;
+    border-radius: 10px; font-size: 13px; cursor: pointer; background: white; }
+  .loader:hover { border-color: #b9a78f; }
+  .loader.done { border-style: solid; border-color: #8fd1b6; background: #effaf5; }
+  .loader input { display: none; }
+  .loader b { font-weight: 600; }
+
+  .bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 12px 28px; background: rgba(255,253,249,0.96); border-bottom: 1px solid var(--line); }
+  .facet-wrap { position: relative; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 1.5px solid transparent;
+    font: inherit; font-size: 14px; cursor: pointer; background: var(--bg); color: var(--fg); }
+  .chip:hover { border-color: var(--solid); }
+  .chip.on { background: var(--solid); color: white; }
+  .chip .n { font-size: 12px; opacity: .85; }
+  .panel { position: absolute; top: calc(100% + 6px); left: 0; min-width: 260px; max-height: 60vh; overflow: auto;
+    background: white; border: 1px solid var(--line); border-radius: 12px; padding: 10px; box-shadow: 0 10px 30px rgba(60,40,20,.14); }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 4px 8px;
+    border-bottom: 1px solid var(--line); margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+  .mini-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .mini-seg button { border: 0; background: white; font: inherit; font-size: 12px; padding: 3px 9px; cursor: pointer; color: var(--muted); }
+  .mini-seg button.sel { background: var(--solid); color: white; }
+  .link { border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; text-decoration: underline; }
+  .opt { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  .opt:hover { background: var(--bg); }
+  .opt input { accent-color: var(--solid); margin: 0; }
+  .opt .label { flex: 1; }
+  .opt .cnt { font-size: 12px; color: var(--muted); min-width: 22px; text-align: right; }
+  .opt.zero { opacity: .45; }
+  .sub { padding-left: 18px; }
+
+  .spacer { flex: 1; }
+  .seg { display: inline-flex; border: 1.5px solid #d9cfc2; border-radius: 999px; overflow: hidden; background: white; }
+  .seg button { border: 0; background: none; font: inherit; font-size: 14px; padding: 6px 13px; cursor: pointer; color: var(--muted); }
+  .seg button + button { border-left: 1px solid #ece4da; }
+  .seg button.sel { background: var(--ink); color: white; }
+  .unsure-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font: inherit; font-size: 14px;
+    cursor: pointer; border: 1.5px solid var(--amber); background: white; color: var(--amber-ink); }
+  .unsure-btn.on { background: var(--amber); color: white; }
+  .clear { border: 0; background: none; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; text-decoration: underline; }
+
+  .summary { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 14px 28px 4px; font-size: 14px; }
+  .summary strong { font-size: 16px; margin-right: 6px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 4px 3px 10px; border-radius: 999px; background: var(--bg); color: var(--fg); font-size: 13px; }
+  .pill button { border: 0; background: none; color: inherit; cursor: pointer; font-size: 15px; line-height: 1; padding: 0 4px; }
+
+  main { padding: 12px 28px 40px; }
+  .wall { column-width: 230px; column-gap: 16px; }
+  .card { break-inside: avoid; margin: 0 0 16px; background: white; border-radius: 14px; overflow: hidden; cursor: zoom-in;
+    border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(60,40,20,.06); transition: transform .12s, box-shadow .12s; position: relative; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(60,40,20,.12); }
+  .card.flagged.hl { border: 2.5px solid var(--amber); }
+  .card img { display: block; width: 100%; height: auto; background: #f3ede5; min-height: 80px; }
+  .ph { display: flex; align-items: center; justify-content: center; height: 150px; font-size: 12px; color: var(--muted); padding: 10px; text-align: center; }
+  .badges { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; }
+  .src { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); }
+  .src.model { background: #2b2433; color: white; }
+  .flag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--amber); color: white; }
+  .body { padding: 9px 10px 11px; }
+  .cid { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag { font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: var(--bg); color: var(--fg); }
+  .tag.rev { outline: 1.5px dashed var(--amber); outline-offset: -1.5px; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 20px; }
+  .welcome { max-width: 620px; margin: 40px auto; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 26px 30px; }
+  .welcome h2 { margin: 0 0 10px; font-size: 19px; }
+  .welcome ol { padding-left: 20px; line-height: 1.8; margin: 0; }
+  .welcome p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+  code { background: #f4eee6; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(30,22,36,.78); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .lb[hidden] { display: none; }
+  .lb-box { background: var(--paper); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) 300px;
+    max-width: 1150px; width: 100%; max-height: 90vh; }
+  .lb-img { background: #1f1a24; display: flex; align-items: center; justify-content: center; min-height: 300px; }
+  .lb-img img { max-width: 100%; max-height: 90vh; display: block; }
+  .lb-info { padding: 22px; overflow: auto; }
+  .lb-info h3 { margin: 0 0 4px; font-size: 18px; }
+  .lb-info .meta { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .lb-f { margin-bottom: 14px; }
+  .lb-f .k { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 5px; }
+  .lb-f .note { font-size: 12px; color: var(--amber-ink); margin-top: 5px; }
+  .lb-nav { display: flex; gap: 8px; margin-top: 18px; }
+  .lb-nav button { flex: 1; padding: 8px; border: 1px solid var(--line); background: white; border-radius: 8px; font: inherit; cursor: pointer; }
+  .lb-close { position: absolute; top: 16px; right: 20px; border: 0; background: none; color: white; font-size: 30px; cursor: pointer; }
+  @media (max-width: 800px) {
+    .lb-box { grid-template-columns: 1fr; overflow: auto; }
+    header, .bar, .summary, main { padding-left: 14px; padding-right: 14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Journal Spread Browser<span class="dot" style="background:#D4537E"></span><span class="dot" style="background:#1D9E75"></span><span class="dot" style="background:#7F77DD"></span></h1>
+  <div class="status" id="status">Load your labels and images to begin.</div>
+  <div class="loaders">
+    <label class="loader" id="ldCsv"><input id="csv" type="file" accept=".csv,.tsv,.txt"><b>1. Labels</b> <span>choose CSV</span></label>
+    <label class="loader" id="ldImg"><input id="images" type="file" webkitdirectory directory multiple><b>2. Images</b> <span>choose folder</span></label>
+    <label class="loader" id="ldHier"><input id="hierarchy" type="file" accept=".tsv,.txt,.csv"><b>3. Hierarchy</b> <span>optional</span></label>
+  </div>
+</header>
+
+<div class="bar" id="bar" hidden>
+  <div id="facetChips" style="display:contents"></div>
+  <span class="spacer"></span>
+  <span style="font-size:13px;color:var(--muted)">Labeled by</span>
+  <div class="seg" id="srcSeg"></div>
+  <button class="unsure-btn" id="unsureBtn" title="Show only cards the classifier flagged for review">⚑ Model is unsure <span id="unsureN"></span></button>
+  <button class="clear" id="clearAll">Clear all</button>
+</div>
+
+<div class="summary" id="summary" hidden></div>
+
+<main>
+  <div class="welcome" id="welcome">
+    <h2>How to use</h2>
+    <ol>
+      <li><b>Labels</b>: choose your labeled CSV (e.g. <code>all_items_labeled.csv</code>).</li>
+      <li><b>Images</b>: choose the folder that holds all the spread images.</li>
+      <li><b>Hierarchy</b> (optional): a text file with lines like <code>purpose: Tracking &gt; hobby-tracking</code>.</li>
+    </ol>
+    <p>Each label column (like <code>type</code>, <code>purpose</code>, <code>design_style</code>) becomes a colored filter.
+    Matching <code>_source</code> columns feed the <b>Labeled by</b> switch, and <code>_needs_review</code> columns feed
+    <b>Model is unsure</b>. Cells with several values (<code>planning, art</code>) are split automatically. Images are matched
+    by filename, or by number if names differ (<code>row_240.png</code>, <code>240.png</code>, and <code>row 240</code> all match).</p>
+  </div>
+  <div class="wall" id="wall"></div>
+  <div class="empty" id="empty" hidden>No spreads match these filters. Try removing one.</div>
+</main>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <div class="lb-box">
+    <div class="lb-img"><img id="lbImg" alt=""></div>
+    <div class="lb-info" id="lbInfo"></div>
+  </div>
+</div>
+
+<script>
+const PALETTE = [
+  { bg:'#FBEAF0', fg:'#72243E', solid:'#D4537E' },
+  { bg:'#E1F5EE', fg:'#085041', solid:'#1D9E75' },
+  { bg:'#EEEDFE', fg:'#3C3489', solid:'#7F77DD' },
+  { bg:'#E6F1FB', fg:'#0C447C', solid:'#378ADD' },
+  { bg:'#FAECE7', fg:'#712B13', solid:'#D85A30' },
+  { bg:'#EAF3DE', fg:'#27500A', solid:'#639922' },
+];
+const $ = id => document.getElementById(id);
+
+let headers = [], rows = [], facets = [], fileCol = null, titleCol = null;
+let images = { byName: new Map(), byStem: new Map(), byNum: new Map() };
+let hierarchy = new Map();
+const state = { sel: new Map(), mode: new Map(), source: 'all', unsure: false, open: null };
+let current = [];
+
+/* ---------- parsing ---------- */
+function parseDelimited(text) {
+  text = text.replace(/^﻿/, '');
+  const firstLine = text.split(/\r?\n/, 1)[0];
+  const delim = firstLine.includes('\t') && !firstLine.includes(',') ? '\t' : (firstLine.split('\t').length > firstLine.split(',').length ? '\t' : ',');
+  const out = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i+1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i+1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.some(x => x.trim() !== '')) out.push(row);
+      row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.some(x => x.trim() !== '')) out.push(row);
+  return out;
+}
+
+const pretty = k => { const s = k.replace(/^facet\s*:\s*/i, '').replace(/_/g, ' ').trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
+const truthy = v => /^(true|yes|y|1)$/i.test(String(v || '').trim());
+const splitVals = v => String(v || '').split(/\s*[|,;]\s*/).map(x => x.trim()).filter(Boolean);
+
+function loadTable(text) {
+  const data = parseDelimited(text);
+  if (!data.length) return;
+  headers = data[0].map(h => h.trim());
+  rows = data.slice(1).map((cells, i) => {
+    const o = { _i: i };
+    headers.forEach((h, j) => o[h] = (cells[j] ?? '').trim());
+    return o;
+  });
+  const lower = headers.map(h => h.toLowerCase());
+  const fi = lower.findIndex(h => ['filename','file','image','img','path','file_name','image_file'].includes(h));
+  fileCol = headers[fi >= 0 ? fi : 0];
+  const ti = lower.findIndex(h => h === 'title' || h === 'name');
+  titleCol = ti >= 0 ? headers[ti] : null;
+
+  const prefixed = headers.filter(h => /^facet\s*:/i.test(h));
+  const candidates = prefixed.length ? prefixed : headers.filter(h =>
+    h !== fileCol && h !== titleCol && !/_source$/i.test(h) && !/_needs_review$/i.test(h) && !/^(#|id|url|link|source page|source site)$/i.test(h));
+  facets = candidates.map((key, idx) => {
+    const base = key.replace(/^facet\s*:\s*/i, '');
+    const srcKey = headers.find(h => h.toLowerCase() === (base + '_source').toLowerCase());
+    const revKey = headers.find(h => h.toLowerCase() === (base + '_needs_review').toLowerCase());
+    return { key, base, label: pretty(key), srcKey, revKey, color: PALETTE[idx % PALETTE.length] };
+  });
+
+  rows.forEach(r => {
+    const srcs = [...new Set(facets.filter(f => f.srcKey && r[f.srcKey]).map(f => r[f.srcKey].toLowerCase()))];
+    r._src = srcs.length === 0 ? 'unknown' : srcs.length === 1 ? srcs[0] : 'mixed';
+    r._review = facets.filter(f => f.revKey && truthy(r[f.revKey])).map(f => f.key);
+  });
+  state.sel.clear(); state.mode.clear(); state.source = 'all'; state.unsure = false;
+}
+
+function parseHierarchy(text) {
+  const map = new Map();
+  const lines = [];
+  for (const raw of text.replace(/^﻿/, '').split(/\r?\n/)) {
+    const line = raw.trim(); if (!line || line.startsWith('#')) continue;
+    const s = line.indexOf(':'); if (s < 0) continue;
+    const facet = line.slice(0, s).trim().toLowerCase();
+    const parts = line.slice(s + 1).split(/\s*>\s*/).map(x => x.trim()).filter(Boolean);
+    if (parts.length) lines.push({ facet, parts });
+  }
+  const explicit = new Map();
+  for (const { facet, parts } of lines) {
+    if (!map.has(facet)) { map.set(facet, new Map()); explicit.set(facet, new Set()); }
+    map.get(facet).set(parts.at(-1).toLowerCase(), parts.join(' > '));
+    explicit.get(facet).add(parts.at(-1).toLowerCase());
+  }
+  for (const { facet, parts } of lines)
+    for (let i = 0; i < parts.length - 1; i++)
+      if (!explicit.get(facet).has(parts[i].toLowerCase()))
+        map.get(facet).set(parts[i].toLowerCase(), parts.slice(0, i + 1).join(' > '));
+  return map;
+}
+
+function grouping(f) {
+  for (const k of [f.key, f.base, f.label, f.base.replace(/_/g,' ')]) {
+    const g = hierarchy.get(k.toLowerCase()); if (g) return g;
+  }
+  return null;
+}
+function values(f, r) {
+  const raw = splitVals(r[f.key]);
+  const g = grouping(f);
+  return g ? raw.map(v => g.get(v.toLowerCase()) || v) : raw;
+}
+
+/* ---------- images ---------- */
+const stemOf = n => n.replace(/^.*[\/\\]/, '').replace(/\.[a-z0-9]{2,5}$/i, '').trim().toLowerCase();
+const numOf = n => { const m = stemOf(n).match(/(\d+)(?!.*\d)/); return m ? String(parseInt(m[1], 10)) : null; };
+function indexImages(fileList) {
+  images = { byName: new Map(), byStem: new Map(), byNum: new Map() };
+  let n = 0;
+  for (const file of fileList) {
+    if (!/\.(png|jpe?g|gif|webp|bmp|avif|heic|svg)$/i.test(file.name) && !(file.type || '').startsWith('image/')) continue;
+    const url = URL.createObjectURL(file); n++;
+    images.byName.set(file.name.toLowerCase(), url);
+    images.byStem.set(stemOf(file.name), url);
+    const num = numOf(file.name);
+    if (num && !images.byNum.has(num)) images.byNum.set(num, url);
+  }
+  return n;
+}
+function imgFor(r) {
+  const f = r[fileCol] || '';
+  const base = f.replace(/^.*[\/\\]/, '').toLowerCase();
+  return images.byName.get(base) || images.byStem.get(stemOf(f)) || (numOf(f) && images.byNum.get(numOf(f))) || null;
+}
+const idOf = r => { const f = r[fileCol] || ''; const n = numOf(f); return n ? '#' + n : f; };
+
+/* ---------- filtering ---------- */
+const hit = (vals, p) => vals.some(v => v === p || v.startsWith(p + ' > '));
+function passes(r, skipFacet) {
+  if (state.source !== 'all' && r._src !== state.source) return false;
+  if (state.unsure && !r._review.length) return false;
+  for (const f of facets) {
+    if (f.key === skipFacet) continue;
+    const s = state.sel.get(f.key); if (!s || !s.size) continue;
+    const vals = values(f, r);
+    const ok = state.mode.get(f.key) === 'all' ? [...s].every(p => hit(vals, p)) : [...s].some(p => hit(vals, p));
+    if (!ok) return false;
+  }
+  return true;
+}
+
+function tree(f) {
+  const root = { kids: new Map() };
+  const all = new Set(rows.flatMap(r => values(f, r)));
+  for (const v of all) {
+    let node = root, path = '';
+    for (const part of v.split(/\s*>\s*/)) {
+      path = path ? path + ' > ' + part : part;
+      if (!node.kids.has(part)) node.kids.set(part, { name: part, path, kids: new Map() });
+      node = node.kids.get(part);
+    }
+  }
+  return root;
+}
+
+/* ---------- rendering ---------- */
+function setColor(el, c) { el.style.setProperty('--bg', c.bg); el.style.setProperty('--fg', c.fg); el.style.setProperty('--solid', c.solid); }
+
+function renderBar() {
+  const wrap = $('facetChips'); wrap.innerHTML = '';
+  facets.forEach(f => {
+    const box = document.createElement('div'); box.className = 'facet-wrap';
+    const chip = document.createElement('button'); chip.className = 'chip'; setColor(chip, f.color);
+    const s = state.sel.get(f.key);
+    if (s && s.size) chip.classList.add('on');
+    const shown = s && s.size ? [...s].map(p => p.split(' > ').at(-1)) : [];
+    chip.innerHTML = '';
+    chip.append(f.label + (shown.length ? ': ' + (shown.length > 2 ? shown.slice(0,2).join(', ') + ' +' + (shown.length-2) : shown.join(', ')) : ''));
+    const caret = document.createElement('span'); caret.textContent = state.open === f.key ? ' ▴' : ' ▾'; chip.append(caret);
+    chip.onclick = e => { e.stopPropagation(); state.open = state.open === f.key ? null : f.key; renderBar(); };
+    box.append(chip);
+    if (state.open === f.key) box.append(renderPanel(f));
+    wrap.append(box);
+  });
+
+  const seg = $('srcSeg'); seg.innerHTML = '';
+  const srcs = [...new Set(rows.map(r => r._src))].filter(s => s !== 'unknown');
+  ['all', ...srcs].forEach(s => {
+    const b = document.createElement('button');
+    b.textContent = s === 'all' ? 'Both' : pretty(s);
+    if (state.source === s) b.className = 'sel';
+    b.onclick = () => { state.source = s; render(); };
+    seg.append(b);
+  });
+  seg.parentElement && (seg.style.display = srcs.length ? '' : 'none');
+  seg.previousElementSibling.style.display = srcs.length ? '' : 'none';
+
+  const unsureCount = rows.filter(r => r._review.length).length;
+  $('unsureBtn').style.display = unsureCount ? '' : 'none';
+  $('unsureBtn').classList.toggle('on', state.unsure);
+  $('unsureN').textContent = '(' + unsureCount + ')';
+}
+
+function renderPanel(f) {
+  const panel = document.createElement('div'); panel.className = 'panel'; setColor(panel, f.color);
+  panel.onclick = e => e.stopPropagation();
+  const head = document.createElement('div'); head.className = 'panel-head';
+  const mode = state.mode.get(f.key) || 'any';
+  const ms = document.createElement('div'); ms.className = 'mini-seg';
+  [['any','Match any'],['all','Match all']].forEach(([m, t]) => {
+    const b = document.createElement('button'); b.textContent = t; if (mode === m) b.className = 'sel';
+    b.onclick = () => { state.mode.set(f.key, m); render(); }; ms.append(b);
+  });
+  const clr = document.createElement('button'); clr.className = 'link'; clr.textContent = 'Clear';
+  clr.onclick = () => { state.sel.delete(f.key); render(); };
+  head.append(ms, clr); panel.append(head);
+
+  const base = rows.filter(r => passes(r, f.key));
+  const build = (node, into) => {
+    [...node.kids.values()].sort((a, b) => a.name.localeCompare(b.name)).forEach(ch => {
+      const count = base.filter(r => hit(values(f, r), ch.path)).length;
+      const lab = document.createElement('label'); lab.className = 'opt' + (count ? '' : ' zero');
+      const cb = document.createElement('input'); cb.type = 'checkbox';
+      cb.checked = !!state.sel.get(f.key)?.has(ch.path);
+      cb.onchange = () => {
+        if (!state.sel.has(f.key)) state.sel.set(f.key, new Set());
+        const s = state.sel.get(f.key); cb.checked ? s.add(ch.path) : s.delete(ch.path);
+        if (!s.size) state.sel.delete(f.key); render();
+      };
+      const t = document.createElement('span'); t.className = 'label'; t.textContent = ch.name;
+      const c = document.createElement('span'); c.className = 'cnt'; c.textContent = count;
+      lab.append(cb, t, c); into.append(lab);
+      if (ch.kids.size) { const sub = document.createElement('div'); sub.className = 'sub'; build(ch, sub); into.append(sub); }
+    });
+  };
+  build(tree(f), panel);
+  return panel;
+}
+
+function renderSummary() {
+  const el = $('summary'); el.innerHTML = '';
+  const strong = document.createElement('strong');
+  strong.textContent = current.length + ' of ' + rows.length + ' spreads';
+  el.append(strong);
+  const addPill = (text, color, onRemove) => {
+    const p = document.createElement('span'); p.className = 'pill'; setColor(p, color);
+    p.append(text); const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + text);
+    x.onclick = onRemove; p.append(x); el.append(p);
+  };
+  facets.forEach(f => {
+    const s = state.sel.get(f.key); if (!s) return;
+    const joiner = state.mode.get(f.key) === 'all' ? ' + ' : '';
+    [...s].forEach(p => addPill(f.label + ': ' + p.split(' > ').at(-1) + (joiner && s.size > 1 ? ' (all)' : ''), f.color, () => {
+      s.delete(p); if (!s.size) state.sel.delete(f.key); render();
+    }));
+  });
+  if (state.source !== 'all') addPill('Labeled by ' + state.source, { bg:'#ece7f1', fg:'#2b2433', solid:'#2b2433' }, () => { state.source = 'all'; render(); });
+  if (state.unsure) addPill('Model is unsure', { bg:'#fdf1dc', fg:'#7a4a07', solid:'#e8a33a' }, () => { state.unsure = false; render(); });
+}
+
+function renderWall() {
+  const wall = $('wall'); wall.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  current.forEach((r, idx) => {
+    const card = document.createElement('article'); card.className = 'card';
+    if (r._review.length) card.classList.add('flagged');
+    if (state.unsure) card.classList.add('hl');
+    const src = imgFor(r);
+    if (src) { const im = document.createElement('img'); im.loading = 'lazy'; im.src = src; im.alt = r[titleCol] || r[fileCol]; card.append(im); }
+    else { const ph = document.createElement('div'); ph.className = 'ph'; ph.textContent = images.byName.size ? 'Image not found: ' + r[fileCol] : r[fileCol]; card.append(ph); }
+
+    const badges = document.createElement('div'); badges.className = 'badges';
+    const sb = document.createElement('span');
+    if (r._src !== 'unknown') { sb.className = 'src ' + r._src; sb.textContent = pretty(r._src); }
+    badges.append(sb);
+    if (r._review.length) { const fl = document.createElement('span'); fl.className = 'flag'; fl.textContent = '⚑ unsure'; fl.title = 'Needs review: ' + r._review.map(pretty).join(', '); badges.append(fl); }
+    card.append(badges);
+
+    const body = document.createElement('div'); body.className = 'body';
+    const cid = document.createElement('div'); cid.className = 'cid'; cid.textContent = (r[titleCol] ? r[titleCol] + ' · ' : '') + idOf(r);
+    const tags = document.createElement('div'); tags.className = 'tags';
+    facets.forEach(f => splitVals(r[f.key]).forEach(v => {
+      const t = document.createElement('span'); t.className = 'tag' + (r._review.includes(f.key) ? ' rev' : ''); setColor(t, f.color);
+      t.textContent = v; t.title = f.label + (r._review.includes(f.key) ? ' (model unsure)' : ''); tags.append(t);
+    }));
+    body.append(cid, tags); card.append(body);
+    card.onclick = () => openLb(idx);
+    frag.append(card);
+  });
+  wall.append(frag);
+  $('empty').hidden = current.length !== 0 || !rows.length;
+}
+
+function render() {
+  const ready = rows.length > 0;
+  $('bar').hidden = !ready; $('summary').hidden = !ready; $('welcome').hidden = ready;
+  if (!ready) return;
+  current = rows.filter(r => passes(r));
+  renderBar(); renderSummary(); renderWall();
+  const matched = images.byName.size ? rows.filter(imgFor).length : 0;
+  $('status').textContent = rows.length + ' spreads · ' + facets.length + ' facets' +
+    (images.byName.size ? ' · ' + matched + ' of ' + rows.length + ' images matched' : ' · choose your image folder to see the spreads');
+}
+
+/* ---------- lightbox ---------- */
+let lbIdx = -1;
+function openLb(i) {
+  lbIdx = i; const r = current[i]; if (!r) return;
+  const src = imgFor(r);
+  $('lbImg').src = src || ''; $('lbImg').style.display = src ? '' : 'none';
+  const info = $('lbInfo'); info.innerHTML = '';
+  const h = document.createElement('h3'); h.textContent = r[titleCol] || ('Spread ' + idOf(r));
+  const meta = document.createElement('div'); meta.className = 'meta';
+  meta.textContent = r[fileCol] + (r._src !== 'unknown' ? ' · labeled by ' + r._src : '') + ' · ' + (i + 1) + ' of ' + current.length;
+  info.append(h, meta);
+  facets.forEach(f => {
+    const box = document.createElement('div'); box.className = 'lb-f';
+    const k = document.createElement('div'); k.className = 'k'; k.textContent = f.label; box.append(k);
+    const tags = document.createElement('div'); tags.className = 'tags';
+    const vals = splitVals(r[f.key]);
+    (vals.length ? vals : ['—']).forEach(v => { const t = document.createElement('span'); t.className = 'tag'; setColor(t, f.color); t.style.fontSize = '13px'; t.textContent = v; tags.append(t); });
+    box.append(tags);
+    const notes = [];
+    if (f.srcKey && r[f.srcKey]) notes.push('source: ' + r[f.srcKey]);
+    if (r._review.includes(f.key)) notes.push('⚑ model unsure, needs review');
+    if (notes.length) { const n = document.createElement('div'); n.className = 'note'; n.style.color = r._review.includes(f.key) ? '' : 'var(--muted)'; n.textContent = notes.join(' · '); box.append(n); }
+    info.append(box);
+  });
+  const nav = document.createElement('div'); nav.className = 'lb-nav';
+  const prev = document.createElement('button'); prev.textContent = '← Previous'; prev.onclick = () => openLb((lbIdx - 1 + current.length) % current.length);
+  const next = document.createElement('button'); next.textContent = 'Next →'; next.onclick = () => openLb((lbIdx + 1) % current.length);
+  nav.append(prev, next); info.append(nav);
+  $('lb').hidden = false;
+}
+const closeLb = () => { $('lb').hidden = true; lbIdx = -1; };
+$('lbClose').onclick = closeLb;
+$('lb').onclick = e => { if (e.target === $('lb')) closeLb(); };
+document.addEventListener('keydown', e => {
+  if ($('lb').hidden) { if (e.key === 'Escape' && state.open) { state.open = null; renderBar(); } return; }
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowRight') openLb((lbIdx + 1) % current.length);
+  if (e.key === 'ArrowLeft') openLb((lbIdx - 1 + current.length) % current.length);
+});
+document.addEventListener('click', () => { if (state.open) { state.open = null; renderBar(); } });
+
+/* ---------- inputs ---------- */
+$('csv').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  loadTable(await f.text());
+  $('ldCsv').classList.add('done'); $('ldCsv').querySelector('span').textContent = f.name;
+  render();
+});
+$('images').addEventListener('change', e => {
+  const n = indexImages(e.target.files);
+  $('ldImg').classList.add('done'); $('ldImg').querySelector('span').textContent = n + ' images';
+  render();
+});
+$('hierarchy').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  hierarchy = parseHierarchy(await f.text());
+  $('ldHier').classList.add('done'); $('ldHier').querySelector('span').textContent = f.name;
+  render();
+});
+$('unsureBtn').onclick = () => { state.unsure = !state.unsure; render(); };
+$('clearAll').onclick = () => { state.sel.clear(); state.mode.clear(); state.source = 'all'; state.unsure = false; render(); };
+render();
+</script>
+</body>
+</html>

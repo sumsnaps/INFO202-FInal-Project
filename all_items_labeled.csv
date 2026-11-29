@@ -1,0 +1,301 @@
+filename,type,type_source,type_needs_review,purpose,purpose_source,purpose_needs_review,design_style,design_style_source,design_style_needs_review
+row 2,bullet journal,human,False,planning,human,False,midimalism,human,False
+row 3,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_4.png,bullet journal,human,False,planning,human,False,maximalism,human,False
+row_5.png,bullet journal,human,False,art,human,False,midimalism,human,False
+row_6.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_7.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_8.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_9.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_10.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_11.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_12.png,bullet journal,human,False,reflection,human,False,midimalism,human,False
+row_13.png,bullet journal,human,False,art,human,False,midimalism,human,False
+row_14.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_15.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_16.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_17.png,bullet journal,human,False,"memory-keeping, reflection",human,False,midimalism,human,False
+row_18.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_19.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_20.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_21.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_22.png,bullet journal,human,False,hobby-tracking,human,False,minimalism,human,False
+row_23.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_24.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_25.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_26.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_27.png,bullet journal,human,False,"art, memory-keeping",human,False,maximalism,human,False
+row_28.png,bullet journal,human,False,art,human,False,midimalism,human,False
+row_29.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_30.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_31.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_32.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_33.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_34.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_35.png,bullet journal,human,False,goal-tracking,human,False,midimalism,human,False
+row_36.png,bullet journal,human,False,financial-tracking,human,False,midimalism,human,False
+row_37.png,bullet journal,human,False,"planning, financial-tracking",human,False,midimalism,human,False
+row_38.png,bullet journal,human,False,"planning, financial-tracking",human,False,midimalism,human,False
+row_39.png,bullet journal,human,False,"planning, meal-tracking",human,False,minimalism,human,False
+row_40.png,bullet journal,human,False,"planning, goal-tracking",human,False,midimalism,human,False
+row_41.png,bullet journal,human,False,"planning, goal-tracking",human,False,midimalism,human,False
+row_042.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_043.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_044.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_045.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_046.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_047.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_048.png,bullet journal,human,False,reflection,human,False,midimalism,human,False
+row_049.png,bullet journal,human,False,art,human,False,midimalism,human,False
+row_050.png,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_051.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_052.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_053.png,bullet journal,human,False,hobby-tracking,human,False,maximalism,human,False
+row_054.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_055.png,traveler's,human,False,memory-keeping,human,False,midimalism,human,False
+row_056.png,traveler's,human,False,"art, memory-keeping",human,False,maximalism,human,False
+row_057.png,bullet journal,human,False,reflection,human,False,midimalism,human,False
+row_058.png,traveler's,human,False,planning,human,False,minimalism,human,False
+row_059.png,bullet journal,human,False,"planning, travel-planning",human,False,midimalism,human,False
+row_060.png,traveler's,human,False,"reflection, memory-keeping",human,False,maximalism,human,False
+row_061.png,traveler's,human,False,planning,human,False,midimalism,human,False
+row_062.png,traveler's,human,False,planning,human,False,midimalism,human,False
+row_063.png,traveler's,human,False,memory-keeping,human,False,midimalism,human,False
+row_064.png,traveler's,human,False,planning,human,False,midimalism,human,False
+row_065.png,traveler's,human,False,memory-keeping,human,False,midimalism,human,False
+row_066.png,traveler's,human,False,memory-keeping,human,False,midimalism,human,False
+row_067.png,traveler's,human,False,"memory-keeping, art",human,False,midimalism,human,False
+row_068.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_069.png,traveler's,human,False,memory-keeping,human,False,maximalism,human,False
+row_070.png,bullet journal,human,False,"reflection, poetry",human,False,midimalism,human,False
+row_071.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_072.png,bullet journal,human,False,reflection,human,False,midimalism,human,False
+row_073.png,traveler's,human,False,reflection,human,False,midimalism,human,False
+row_074.png,traveler's,human,False,memory-keeping,human,False,maximalism,human,False
+row_075.png,bullet journal,human,False,"planning, hobby-tracking",human,False,midimalism,human,False
+row_076.png,bullet journal,human,False,"memory-keeping, reflection",human,False,midimalism,human,False
+row_077.png,bullet journal,human,False,"memory-keeping, hobby-tracking",human,False,maximalism,human,False
+row_078.png,bullet journal,human,False,"reflection, hobby-tracking",human,False,maximalism,human,False
+row_079.png,bullet journal,human,False,"memory-keeping, reflection",human,False,midimalism,human,False
+row_080.png,traveler's,human,False,memory-keeping,human,False,midimalism,human,False
+row_081.png,bullet journal,human,False,"memory-keeping, hobby-tracking",human,False,maximalism,human,False
+row_082.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_083.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_084.png,traveler's,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_085.png,hobonichi,human,False,memory-keeping,human,False,midimalism,human,False
+row_086.png,bullet journal,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_087.png,bullet journal,human,False,memory-keeping,human,False,minimalism,human,False
+row_088.png,traveler's,human,False,memory-keeping,human,False,midimalism,human,False
+row_089.png,bullet journal,human,False,"memory-keeping, planning",human,False,minimalism,human,False
+row_090.png,traveler's,human,False,memory-keeping,human,False,midimalism,human,False
+row_091.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_092.png,bullet journal,human,False,"hobby-tracking, reflection",human,False,midimalism,human,False
+row_093.png,bullet journal,human,False,memory-keeping,human,False,maximalism,human,False
+row_094.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_095.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_096.png,hobonichi,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_097.png,hobonichi,human,False,"planning, reflection, hobby-tracking",human,False,midimalism,human,False
+row_098.png,hobonichi,human,False,"planning, memory-keeping",human,False,minimalism,human,False
+row_099.png,hobonichi,human,False,memory-keeping,human,False,midimalism,human,False
+row_100.png,hobonichi,human,False,memory-keeping,human,False,midimalism,human,False
+row_101.png,hobonichi,human,False,"memory-keeping, reflection",human,False,minimalism,human,False
+row_102.png,hobonichi,human,False,memory-keeping,human,False,midimalism,human,False
+row_103.png,hobonichi,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_104.png,hobonichi,human,False,memory-keeping,human,False,midimalism,human,False
+row_105.png,hobonichi,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_106.png,hobonichi,human,False,"memory-keeping, reflection",human,False,minimalism,human,False
+row_107.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_108.png,hobonichi,human,False,memory-keeping,human,False,minimalism,human,False
+row_109.png,hobonichi,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_110.png,hobonichi,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_111.png,hobonichi,human,False,"planning, hobby-tracking",human,False,midimalism,human,False
+row_112.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_113.png,hobonichi,human,False,"planning, memory-keeping, reflection",human,False,midimalism,human,False
+row_114.png,hobonichi,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_115.png,hobonichi,human,False,memory-keeping,human,False,midimalism,human,False
+row_116.png,bullet journal,human,False,"art, memory-keeping",human,False,maximalism,human,False
+row_117.png,traveler's,human,False,"art, memory-keeping",human,False,maximalism,human,False
+row_118.png,bullet journal,human,False,"planning, art",human,False,midimalism,human,False
+row_119.png,hobonichi,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_120.png,bullet journal,human,False,planning,human,False,maximalism,human,False
+row_121.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_122.png,traveler's,human,False,"memory-keeping, hobby-tracking",human,False,midimalism,human,False
+row_123.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_124.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_125.png,bullet journal,human,False,"planning, reflection",human,False,maximalism,human,False
+row_126.png,traveler's,human,False,memory-keeping,human,False,midimalism,human,False
+row_127.png,traveler's,human,False,"memory-keeping, planning",human,False,maximalism,human,False
+row_128.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_129.png,bullet journal,human,False,memory-keeping,human,False,minimalism,human,False
+row_130.png,bullet journal,human,False,hobby-tracking,human,False,midimalism,human,False
+row_131.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_132.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_133.png,bullet journal,human,False,"memory-keeping, reflection",human,False,midimalism,human,False
+row_134.png,bullet journal,human,False,"memory-keeping, hobby-tracking",human,False,midimalism,human,False
+row_135.png,bullet journal,human,False,"art, planning",human,False,maximalism,human,False
+row_136.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_137.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_138.png,bullet journal,human,False,"memory-keeping, hobby-tracking",human,False,midimalism,human,False
+row_139.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_140.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_141.png,bullet journal,human,False,"art, memory-keeping",human,False,maximalism,human,False
+row_142.png,bullet journal,human,False,"art, planning, reflection",human,False,maximalism,human,False
+row_143.png,bullet journal,human,False,art,human,False,midimalism,human,False
+row_144.png,hobonichi,human,False,"memory-keeping, hobby-tracking",human,False,midimalism,human,False
+row_145.png,hobonichi,human,False,"planning, hobby-tracking, memory-keeping",human,False,midimalism,human,False
+row_146.png,bullet journal,human,False,memory-keeping,human,False,maximalism,human,False
+row_147.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_148.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_149.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_150.png,hobonichi,human,False,planning,human,False,midimalism,human,False
+row_151.png,hobonichi,human,False,"memory-keeping, planning",human,False,midimalism,human,False
+row_152.png,hobonichi,human,False,"planning, memory-keeping",human,False,midimalism,human,False
+row_153.png,bullet journal,human,False,"planning, art",human,False,midimalism,human,False
+row_154.png,bullet journal,human,False,"art, hobby-tracking",human,False,maximalism,human,False
+row_155.png,bullet journal,human,False,"planning, memory-keeping, art",human,False,midimalism,human,False
+row_156.png,bullet journal,human,False,"art, reflection",human,False,midimalism,human,False
+row_157.png,bullet journal,human,False,art,human,False,midimalism,human,False
+row_158.png,bullet journal,human,False,"hobby-tracking, goal-tracking",human,False,midimalism,human,False
+row_159.png,bullet journal,human,False,memory-keeping,human,False,maximalism,human,False
+row_160.png,bullet journal,human,False,"memory-keeping, art",human,False,midimalism,human,False
+row_161.png,bullet journal,human,False,"art, hobby-tracking",human,False,maximalism,human,False
+row_162.png,bullet journal,human,False,"memory-keeping, art",human,False,midimalism,human,False
+row_163.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_164.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_165.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_166.png,bullet journal,human,False,"reflection, art",human,False,maximalism,human,False
+row_167.png,bullet journal,human,False,"art, hobby-tracking",human,False,maximalism,human,False
+row_168.png,bullet journal,human,False,art,human,False,midimalism,human,False
+row_169.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_170.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_171.png,bullet journal,human,False,"art, memory-keeping",human,False,midimalism,human,False
+row_172.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_173.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_174.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_175.png,bullet journal,human,False,art,human,False,midimalism,human,False
+row_176.png,bullet journal,human,False,"art, goal-tracking, hobby-tracking",human,False,midimalism,human,False
+row_177.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_178.png,bullet journal,human,False,"memory-keeping, hobby-tracking",human,False,maximalism,human,False
+row_179.png,bullet journal,human,False,memory-keeping,human,False,midimalism,human,False
+row_180.png,bullet journal,human,False,"art, planning",human,False,maximalism,human,False
+row_181.png,bullet journal,human,False,"planning, goal-tracking",human,False,midimalism,human,False
+row_182.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_183.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_184.png,bullet journal,human,False,"art, affirmation",human,False,midimalism,human,False
+row_185.png,bullet journal,human,False,art,human,False,maximalism,human,False
+row_186.png,bullet journal,human,False,"art, hobby-tracking",human,False,maximalism,human,False
+row_187.png,bullet journal,human,False,"memory-keeping, art",human,False,maximalism,human,False
+row_188.png,bullet journal,human,False,reflection,human,False,minimalism,human,False
+row_189.png,bullet journal,human,False,commonplace,human,False,minimalism,human,False
+row_190.png,bullet journal,human,False,"health-tracking, memory-keeping, reflection",human,False,minimalism,human,False
+row_191,bullet journal,human,False,planning,human,False,midimalism,human,False
+row_192,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_193,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_194,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_195,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_196,bullet journal,human,False,memory-keeping,human,False,minimalism,human,False
+row_197.png,bullet journal,human,False,"planning, memory-keeping",human,False,minimalism,human,False
+row_198.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_199.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_200.png,bullet journal,human,False,planning,human,False,minimalism,human,False
+row_201.png,bullet journal,model,False,art,model,False,midimalism,model,False
+row_202.png,bullet journal,model,False,reflection,model,True,minimalism,model,False
+row_203.png,bullet journal,model,False,"art, planning",model,True,maximalism,model,False
+row_204.png,bullet journal,model,False,planning,model,False,minimalism,model,True
+row_205.png,bullet journal,model,False,art,model,True,midimalism,model,False
+row_206.png,bullet journal,model,False,"art, reflection",model,False,midimalism,model,False
+row_207.png,bullet journal,model,False,"planning, reflection",model,False,midimalism,model,False
+row_208.png,bullet journal,model,False,"memory-keeping, planning, reflection",model,False,minimalism,model,False
+row_209.png,bullet journal,model,False,memory-keeping,model,True,midimalism,model,False
+row_210.png,hobonichi,model,False,"memory-keeping, planning",model,True,midimalism,model,False
+row_211.png,hobonichi,model,False,"memory-keeping, planning",model,True,midimalism,model,False
+row_212.png,bullet journal,model,False,planning,model,True,midimalism,model,False
+row_213.png,bullet journal,model,True,planning,model,False,midimalism,model,False
+row_214.png,bullet journal,model,False,"hobby-tracking, planning",model,True,midimalism,model,False
+row_215.png,hobonichi,model,True,planning,model,False,midimalism,model,False
+row_216.png,hobonichi,model,False,"memory-keeping, planning",model,True,midimalism,model,False
+row_217.png,hobonichi,model,False,planning,model,True,midimalism,model,False
+row_218.png,traveler's,model,True,art,model,False,maximalism,model,False
+row_219.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+row_220.png,traveler's,model,True,planning,model,True,maximalism,model,False
+row_221.png,bullet journal,model,False,"memory-keeping, planning",model,True,maximalism,model,True
+row_222.png,bullet journal,model,False,"art, memory-keeping",model,True,maximalism,model,True
+row_223.png,bullet journal,model,True,"art, memory-keeping, reflection",model,True,maximalism,model,False
+row_224.png,bullet journal,model,False,art,model,True,maximalism,model,False
+row_225.png,bullet journal,model,False,"art, planning",model,True,midimalism,model,True
+row_226.png,bullet journal,model,False,art,model,True,maximalism,model,True
+row_227.png,bullet journal,model,False,"art, memory-keeping, reflection",model,False,maximalism,model,False
+row_228.png,bullet journal,model,False,"art, memory-keeping",model,True,maximalism,model,False
+row_229.png,bullet journal,model,False,"art, memory-keeping",model,True,maximalism,model,True
+row_230.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+row_231.png,bullet journal,model,False,planning,model,True,midimalism,model,False
+row_232.png,bullet journal,model,False,planning,model,True,midimalism,model,False
+row_233.png,bullet journal,model,False,planning,model,False,minimalism,model,True
+row_234.png,bullet journal,model,True,"memory-keeping, planning, reflection",model,False,minimalism,model,True
+row_235.png,bullet journal,model,False,art,model,True,maximalism,model,False
+row_236.png,bullet journal,model,False,art,model,True,maximalism,model,False
+row_237.png,bullet journal,model,False,"goal-tracking, planning",model,False,midimalism,model,False
+row_238.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+row_239.png,bullet journal,model,False,"art, planning, reflection",model,True,midimalism,model,False
+240.png,bullet journal,model,False,planning,model,True,midimalism,model,False
+241.png,bullet journal,model,False,art,model,True,midimalism,model,False
+242.png,bullet journal,model,False,art,model,True,maximalism,model,False
+243.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+244.png,bullet journal,model,False,"art, planning",model,True,midimalism,model,False
+245.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+246.png,hobonichi,model,False,"memory-keeping, planning",model,True,midimalism,model,True
+247.png,bullet journal,model,False,"financial-tracking, planning",model,False,midimalism,model,False
+248.png,bullet journal,model,False,art,model,False,maximalism,model,False
+249.png,bullet journal,model,False,planning,model,False,midimalism,model,True
+250.png,bullet journal,model,False,planning,model,True,midimalism,model,False
+251.png,hobonichi,model,False,"memory-keeping, planning",model,False,minimalism,model,True
+252.png,hobonichi,model,True,"memory-keeping, planning",model,True,minimalism,model,True
+253.png,bullet journal,model,True,planning,model,False,minimalism,model,False
+254.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+255.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+256.png,hobonichi,model,False,"memory-keeping, planning",model,False,midimalism,model,False
+257.png,hobonichi,model,False,"memory-keeping, planning",model,True,midimalism,model,False
+258.png,bullet journal,model,False,"memory-keeping, planning, reflection",model,True,midimalism,model,False
+259.png,hobonichi,model,False,"memory-keeping, planning",model,False,minimalism,model,False
+260.png,bullet journal,model,False,"planning, reflection",model,False,minimalism,model,False
+261.png,bullet journal,model,False,"hobby-tracking, planning",model,True,midimalism,model,False
+262.png,bullet journal,model,False,art,model,False,maximalism,model,False
+263.png,bullet journal,model,True,art,model,True,maximalism,model,False
+264.png,hobonichi,model,False,"art, planning",model,True,maximalism,model,False
+265.png,hobonichi,model,False,"memory-keeping, planning",model,True,midimalism,model,False
+266.png,bullet journal,model,False,planning,model,False,minimalism,model,False
+267.png,hobonichi,model,False,"memory-keeping, planning",model,True,midimalism,model,False
+268.png,hobonichi,model,False,"memory-keeping, planning, reflection",model,False,minimalism,model,False
+269.png,hobonichi,model,True,"memory-keeping, reflection",model,True,midimalism,model,True
+270.png,hobonichi,model,False,"memory-keeping, planning, reflection",model,True,minimalism,model,False
+271.png,bullet journal,model,False,memory-keeping,model,False,midimalism,model,False
+272.png,bullet journal,model,False,planning,model,False,minimalism,model,False
+273.png,bullet journal,model,False,planning,model,False,minimalism,model,True
+274.png,bullet journal,model,False,planning,model,False,minimalism,model,False
+275.png,bullet journal,model,False,"planning, reflection",model,True,minimalism,model,False
+276.png,bullet journal,model,False,planning,model,False,minimalism,model,True
+277.png,bullet journal,model,False,"hobby-tracking, reflection",model,True,minimalism,model,False
+278.png,bullet journal,model,False,planning,model,False,minimalism,model,True
+279.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+280.png,bullet journal,model,False,"art, planning",model,False,minimalism,model,False
+281.png,bullet journal,model,False,planning,model,False,minimalism,model,True
+282.png,bullet journal,model,False,memory-keeping,model,False,midimalism,model,False
+283.png,bullet journal,model,False,"memory-keeping, planning",model,True,midimalism,model,False
+284.png,bullet journal,model,False,"art, planning",model,True,maximalism,model,False
+285.png,bullet journal,model,False,"planning, reflection",model,True,midimalism,model,False
+286.png,bullet journal,model,False,"planning, reflection",model,False,midimalism,model,False
+287.png,bullet journal,model,False,"planning, reflection",model,True,midimalism,model,False
+288.png,bullet journal,model,False,"planning, reflection",model,True,minimalism,model,True
+289.png,bullet journal,model,False,planning,model,True,midimalism,model,False
+290.png,traveler's,model,True,planning,model,True,midimalism,model,False
+291.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+292.png,bullet journal,model,False,planning,model,True,midimalism,model,False
+293.png,bullet journal,model,False,"planning, reflection",model,True,midimalism,model,False
+294.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+295.png,bullet journal,model,False,"memory-keeping, planning",model,False,midimalism,model,False
+296.png,bullet journal,model,False,"planning, reflection",model,False,minimalism,model,False
+297.png,bullet journal,model,False,hobby-tracking,model,True,midimalism,model,False
+298.png,bullet journal,model,False,planning,model,False,midimalism,model,False
+299.png,bullet journal,model,False,planning,model,True,minimalism,model,False
+300.png,bullet journal,model,False,"goal-tracking, planning, reflection",model,True,minimalism,model,False
+301.png,bullet journal,model,False,planning,model,False,midimalism,model,False
